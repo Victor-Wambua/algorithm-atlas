@@ -166,6 +166,8 @@ test('pathfinding: A* finds the route on the default map, and the maze button wo
     .getByRole('navigation', { name: 'Algorithms' })
     .getByRole('link', { name: "Dijkstra's algorithm" })
     .click();
+  // Wait for the new view before pressing keys, or the key goes to the old one.
+  await expect(page.getByRole('heading', { level: 2, name: "Dijkstra's algorithm" })).toBeVisible();
   await page.keyboard.press('End');
   await expect(caption(page)).toContainText('Goal reached');
   expect(await counter(page, 'Route cost')).toBe(cost);
@@ -201,7 +203,11 @@ test('map editor: keyboard painting walls off the goal makes the search report n
   ]) {
     await page.keyboard.press(key);
   }
+  // Edits are applied on the next frame and written to the URL; wait for that before running.
   await expect(page).toHaveURL(/g=/);
+  await page.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+  );
   await page.keyboard.press('Escape');
   await page.keyboard.press('End');
   await expect(caption(page)).toContainText('No route exists');

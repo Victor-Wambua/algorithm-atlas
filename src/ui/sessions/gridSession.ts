@@ -137,6 +137,7 @@ export function createGridSession(
     rebuildQueued = requestAnimationFrame(() => {
       rebuildQueued = 0;
       rebuild();
+      commit();
     });
   };
 
