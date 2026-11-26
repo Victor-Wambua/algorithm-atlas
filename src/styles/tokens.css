@@ -1,0 +1,127 @@
+/*
+ * Design tokens. Light = paper map, dark = deep-navy chart, accent = warm amber.
+ * Data colours are the Okabe-Ito colour-blind-safe set (tuned per theme); every role also has
+ * a shape or pattern, so colour is never the only signal.
+ */
+:root {
+  --font-ui:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-mono:
+    ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.0625rem;
+  --step-2: 1.375rem;
+  --step-3: 1.875rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow:
+    0 1px 0 rgb(255 255 255 / 0.5) inset, 0 1px 2px rgb(40 30 10 / 0.08),
+    0 8px 24px -12px rgb(40 30 10 / 0.18);
+
+  --paper: #f3ecdb;
+  --paper-2: #e9dfc6;
+  --card: #fbf7ec;
+  --ink: #1b2a41;
+  --ink-soft: #54607a;
+  --line: #cfc2a2;
+  --accent: #f5a30f;
+  --accent-ink: #8f5400;
+  --on-accent: #14213d;
+  --focus: #0b5cad;
+  --contour: #a89468;
+
+  --c-bar: #8795b1;
+  --c-bar-dim: #c6c3b5;
+  --c-compare: #e69f00;
+  --c-swap: #d55e00;
+  --c-hold: #2f8fd0;
+  --c-done: #1fa87f;
+  --c-found: #1fa87f;
+  --c-range: #d8ccaa;
+  --c-visited: #a6d2ec;
+  --c-frontier: #e69f00;
+  --c-path: #d55e00;
+  --c-wall: #36466a;
+  --c-cell: #fbf7ec;
+  --c-terrain: #a35f10;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #0c1730;
+    --paper-2: #09122a;
+    --card: #14213d;
+    --ink: #eee7d4;
+    --ink-soft: #a7b2cb;
+    --line: #2d3d62;
+    --accent: #fca311;
+    --accent-ink: #fcb94a;
+    --on-accent: #14213d;
+    --focus: #6cc3f5;
+    --contour: #3b4d7a;
+
+    --c-bar: #6d7ea6;
+    --c-bar-dim: #33436b;
+    --c-compare: #f2b01e;
+    --c-swap: #ff8a4c;
+    --c-hold: #5cb8f0;
+    --c-done: #2fc79a;
+    --c-found: #3fd9a6;
+    --c-range: #22355f;
+    --c-visited: #2c628f;
+    --c-frontier: #f2b01e;
+    --c-path: #ff8a4c;
+    --c-wall: #050a18;
+    --c-cell: #1c2f5a;
+    --c-terrain: #d6a04d;
+
+    --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 8px 24px -12px rgb(0 0 0 / 0.6);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --paper: #0c1730;
+  --paper-2: #09122a;
+  --card: #14213d;
+  --ink: #eee7d4;
+  --ink-soft: #a7b2cb;
+  --line: #2d3d62;
+  --accent: #fca311;
+  --accent-ink: #fcb94a;
+  --on-accent: #14213d;
+  --focus: #6cc3f5;
+  --contour: #3b4d7a;
+
+  --c-bar: #6d7ea6;
+  --c-bar-dim: #33436b;
+  --c-compare: #f2b01e;
+  --c-swap: #ff8a4c;
+  --c-hold: #5cb8f0;
+  --c-done: #2fc79a;
+  --c-found: #3fd9a6;
+  --c-range: #22355f;
+  --c-visited: #2c628f;
+  --c-frontier: #f2b01e;
+  --c-path: #ff8a4c;
+  --c-wall: #050a18;
+  --c-cell: #1c2f5a;
+  --c-terrain: #d6a04d;
+
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
