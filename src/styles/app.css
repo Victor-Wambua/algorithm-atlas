@@ -65,7 +65,7 @@ body::before {
   display: grid;
   grid-template-columns: 232px minmax(0, 1fr);
   gap: var(--space-5);
-  max-width: 1480px;
+  max-width: 1680px;
   margin: 0 auto;
   padding: var(--space-5);
   align-items: start;
@@ -162,7 +162,7 @@ body::before {
   gap: var(--space-3);
   flex-wrap: wrap;
 }
-.stage-head h2 {
+.stage-head h1 {
   font-family: var(--font-display);
   font-size: var(--step-3);
   line-height: 1.1;
@@ -435,13 +435,26 @@ body::before {
     box-shadow: 0 0 0 14px transparent;
   }
 }
-@media (pointer: coarse) {
+/* Touch and phone-width screens: every control at least 44px in both directions. */
+@media (pointer: coarse), (max-width: 640px) {
   .btn,
   .icon-btn {
     min-height: 46px;
   }
   .icon-btn {
     width: 46px;
+  }
+  .range {
+    height: 44px;
+  }
+  .select,
+  .text-input {
+    min-height: 44px;
+  }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
 
@@ -592,7 +605,7 @@ body::before {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
 }
 .counter.bump {
   animation: bump 0.35s ease-out;
@@ -608,7 +621,7 @@ body::before {
   }
 }
 .counters-compact {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
 }
 .counters-compact .counter {
   padding: 6px 8px;
@@ -862,6 +875,10 @@ body::before {
     overflow-x: auto;
     padding: 0 var(--space-3) var(--space-2);
     scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--space-3);
+    /* Fade the right edge so it is clear the strip scrolls. */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   }
   .nav-group {
     display: flex;
@@ -880,7 +897,8 @@ body::before {
     white-space: nowrap;
   }
   .nav-link {
-    padding: 8px 12px;
+    padding: 10px 14px;
+    min-height: 44px;
     white-space: nowrap;
     border: 1px solid var(--line);
     border-radius: 999px;
@@ -925,6 +943,9 @@ body::before {
   .field {
     min-width: 130px;
     flex: 1 1 130px;
+  }
+  .counter dd {
+    font-size: var(--step-1);
   }
   .caption {
     font-size: var(--step-1);

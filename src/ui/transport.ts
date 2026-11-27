@@ -149,6 +149,7 @@ export class Transport {
 export function bindShortcuts(transport: Transport, player: Player): () => void {
   const onKey = (e: KeyboardEvent): void => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (document.querySelector('dialog[open]')) return;
     const t = e.target as HTMLElement | null;
     const tag = t?.tagName ?? '';
     if (tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'INPUT' || t?.isContentEditable) return;

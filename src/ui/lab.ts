@@ -69,7 +69,7 @@ export class Lab {
         h(
           'div',
           { class: 'stage-head' },
-          h('h2', { id: 'algo-title' }, info.name),
+          h('h1', { id: 'algo-title' }, info.name),
           h('p', { class: 'group-tag' }, info.group),
         ),
         opts.toolbar,

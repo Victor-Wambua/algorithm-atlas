@@ -63,7 +63,7 @@ export function createRaceSession(params: Record<string, string>, env: Env): Ses
   player.speed = cfg.speed;
 
   const makeLane = (key: 'a' | 'b'): Lane => {
-    const title = h('h3', { class: 'lane-title' });
+    const title = h('h2', { class: 'lane-title' });
     const caption = h('p', { class: 'lane-caption' });
     const status = h('p', { class: 'lane-status' });
     const bar = h('div', { class: 'progress-fill' });
@@ -132,7 +132,7 @@ export function createRaceSession(params: Record<string, string>, env: Env): Ses
     commit();
   };
 
-  const result = h('p', { class: 'race-result', role: 'status' });
+  const result = h('p', { class: 'race-result' });
   const live = h('div', {
     class: 'sr-only',
     role: 'status',
@@ -267,7 +267,7 @@ export function createRaceSession(params: Record<string, string>, env: Env): Ses
       h(
         'div',
         { class: 'stage-head' },
-        h('h2', { id: 'race-title' }, 'Race: two sorts, one input'),
+        h('h1', { id: 'race-title' }, 'Race: two sorts, one input'),
         h('p', { class: 'group-tag' }, 'Compare'),
       ),
       toolbar,

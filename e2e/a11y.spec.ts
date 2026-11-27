@@ -59,3 +59,39 @@ test('reduced motion: no running CSS animations or transitions on controls', asy
   );
   expect(longest).toBeLessThan(5);
 });
+
+test('every view has exactly one h1, a matching title, and no skipped heading levels', async ({
+  page,
+}) => {
+  const titles = new Set<string>();
+  for (const route of ROUTES) {
+    await page.goto(`./${route}`);
+    const heads = await page.evaluate(() =>
+      [...document.querySelectorAll('h1,h2,h3,h4')]
+        .filter((h) => !h.closest('dialog'))
+        .map((h) => Number(h.tagName[1])),
+    );
+    expect(
+      heads.filter((l) => l === 1),
+      `${route}: one h1`,
+    ).toHaveLength(1);
+    expect(heads[0], `${route}: h1 comes first`).toBe(1);
+    heads.forEach((l, i) => {
+      if (i > 0) expect(l - (heads[i - 1] as number), `${route}: no skipped level`).toBeLessThan(2);
+    });
+    const h1 = await page.locator('h1').innerText();
+    const title = await page.title();
+    expect(title.startsWith(h1.split(':')[0] as string), `${route}: title "${title}"`).toBe(true);
+    titles.add(title);
+  }
+  expect(titles.size).toBe(ROUTES.length);
+});
+
+test('playback keys do nothing while the shortcuts dialog is open', async ({ page }) => {
+  await page.goto('./#/bubble?n=12&seed=3');
+  await page.getByRole('button', { name: 'Shortcuts' }).click();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.pos')).toHaveText('Step 0 / 124');
+  await expect(page.getByRole('button', { name: 'Shortcuts' })).toBeFocused();
+});

@@ -113,7 +113,7 @@ export function drawTable(s: Surface, st: TableState, labels: TableLabels): void
       if (filled) {
         g.fillStyle = p.ink;
         g.textAlign = 'center';
-        g.font = `${traceSet.has(at) ? 700 : 600} ${Math.min(13, cs * 0.4)}px ${p.mono}`;
+        g.font = `${traceSet.has(at) ? 700 : 600} ${Math.min(13, Math.max(10, cs * 0.4))}px ${p.mono}`;
         g.fillText(String(st.cells[at]), x + cs / 2, y + cs / 2 + 0.5);
       }
       if (st.took[at] === 1 && !isBase && cs >= 18) {

@@ -84,7 +84,7 @@ Design decisions and trade-offs are written up in [docs/CASE-STUDY.md](docs/CASE
 
 ```
 npm test            115 unit and property tests, 7 files, under a second
-npm run test:e2e    28 Playwright tests (Chromium): 14 flow tests, 12 axe-core audits, 1 keyboard, 1 reduced-motion
+npm run test:e2e    30 Playwright tests (Chromium): 14 flow tests, 12 axe-core audits, 4 keyboard, heading and reduced-motion checks
 ```
 
 What the unit tests cover:
@@ -101,6 +101,13 @@ What the unit tests cover:
 Coverage of the logic modules (`core`, `algos`, `domains`, `ui/hash`, `ui/captions`, `ui/gridConfig`): 98.5% of lines, 93.5% of branches. The canvas drawing code is covered by the Playwright tests and by looking at it, not by line coverage.
 
 The e2e tests run against the production build and include: load with no console errors or CSP violations, pick an algorithm and play to the end then assert the result is sorted, step forward and back, shareable URLs, race winner, A\* and Dijkstra agreeing on cost, map editing with the keyboard, offline reload through the service worker, and "no request leaves the origin".
+
+## Accessibility notes
+
+- One `h1` per view (the algorithm or race title), then `h2` for the live-panel sections; the left menu groups are labelled lists, not headings. A test checks this on six routes and that the document title differs per view.
+- Playback keys are ignored while the Shortcuts dialog is open, so arrows and Space no longer move the run behind it.
+- On phones and touch screens buttons, sliders, selects and menu links are at least 44 px tall, and the menu strip scrolls to the current algorithm and fades at its right edge.
+- Race counters reflow to two columns when the lane is narrow, so labels such as "Comparisons" are not cut off.
 
 ## Performance
 

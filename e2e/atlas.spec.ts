@@ -28,7 +28,7 @@ test('loads the atlas with no console errors or CSP violations', async ({ page }
   const errors = watchErrors(page);
   await page.goto('./');
   await expect(page).toHaveTitle(/Bubble sort · Algorithm Atlas/);
-  await expect(page.getByRole('heading', { level: 2, name: 'Bubble sort' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Bubble sort' })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Algorithms' }).getByRole('link')).toHaveCount(
     15,
   );
@@ -44,7 +44,7 @@ test('pick an algorithm, play it to the end, and the result is sorted', async ({
     .getByRole('link', { name: 'Quick sort' })
     .click();
   await expect(page).toHaveURL(/#\/quick/);
-  await expect(page.getByRole('heading', { level: 2, name: 'Quick sort' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Quick sort' })).toBeVisible();
 
   const before = await readout(page);
   expect(before.length).toBe(24);
@@ -132,7 +132,7 @@ test('shareable URL restores algorithm, size, seed and shape; changes write back
 test('race mode: same input, two algorithms, a declared winner', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('./#/race?a=quick&b=bubble&n=60&seed=5&spd=100');
-  await expect(page.getByRole('heading', { level: 2, name: /Race/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Race/ })).toBeVisible();
   await expect(page.locator('.lane')).toHaveCount(2);
   await page.getByRole('button', { name: 'Play' }).click();
   await expect(page.locator('.race-result')).toContainText('wins with', { timeout: 20_000 });
@@ -167,7 +167,7 @@ test('pathfinding: A* finds the route on the default map, and the maze button wo
     .getByRole('link', { name: "Dijkstra's algorithm" })
     .click();
   // Wait for the new view before pressing keys, or the key goes to the old one.
-  await expect(page.getByRole('heading', { level: 2, name: "Dijkstra's algorithm" })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: "Dijkstra's algorithm" })).toBeVisible();
   await page.keyboard.press('End');
   await expect(caption(page)).toContainText('Goal reached');
   expect(await counter(page, 'Route cost')).toBe(cost);
@@ -259,22 +259,19 @@ test('works offline after the first load (service worker)', async ({ page, conte
     .toBeGreaterThan(0);
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByRole('heading', { level: 2, name: 'Bubble sort' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Bubble sort' })).toBeVisible();
   await page.goto('./#/heap?n=20&seed=1');
   await page.keyboard.press('End');
   await expect(caption(page)).toContainText(/^Sorted\./);
   await context.setOffline(false);
 });
 
-test('makes no network requests beyond its own origin', async ({ page }) => {
+test('makes no network requests beyond its own origin', async ({ page, baseURL }) => {
+  const own = new URL(baseURL as string).origin;
   const foreign: string[] = [];
   page.on('request', (r) => {
     const u = new URL(r.url());
-    if (
-      u.origin !==
-        new URL(page.url() === 'about:blank' ? 'http://localhost:4102' : page.url()).origin &&
-      !r.url().startsWith('data:')
-    ) {
+    if (u.origin !== own && !r.url().startsWith('data:')) {
       foreign.push(r.url());
     }
   });

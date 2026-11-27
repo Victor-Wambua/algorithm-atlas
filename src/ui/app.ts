@@ -132,13 +132,19 @@ export class App {
       });
       return a;
     };
-    const section = (title: string, items: Array<[string, string]>): HTMLElement =>
-      h(
+    const section = (title: string, items: Array<[string, string]>): HTMLElement => {
+      const labelId = `nav-${title.toLowerCase().replace(/\W+/g, '-')}`;
+      return h(
         'div',
         { class: 'nav-group' },
-        h('h2', { class: 'nav-title' }, title),
-        h('ul', {}, ...items.map(([id, label]) => h('li', {}, link(id, label)))),
+        h('p', { class: 'nav-title', id: labelId }, title),
+        h(
+          'ul',
+          { 'aria-labelledby': labelId },
+          ...items.map(([id, label]) => h('li', {}, link(id, label))),
+        ),
       );
+    };
     this.nav.append(
       section('Compare', [[RACE_ID, 'Race two sorts']]),
       ...GROUPS.map((g) =>
@@ -210,6 +216,18 @@ export class App {
       if (a.dataset['id'] === this.currentId) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
+    this.revealCurrentLink();
+  }
+
+  /** When the menu is a horizontal strip (narrow screens), scroll it so the current link shows. */
+  private revealCurrentLink(): void {
+    const { nav } = this;
+    if (nav.scrollWidth <= nav.clientWidth) return;
+    const cur = nav.querySelector<HTMLElement>('a[aria-current="page"]');
+    if (!cur) return;
+    const left =
+      cur.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft;
+    nav.scrollLeft = Math.max(0, left - (nav.clientWidth - cur.offsetWidth) / 2);
   }
 
   private buildShortcuts(): HTMLDialogElement {
